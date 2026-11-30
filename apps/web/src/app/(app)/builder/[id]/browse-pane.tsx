@@ -136,7 +136,8 @@ export function BrowsePane({ sources }: { sources: SourcePaper[] }) {
 
   // Skip the cover and pages without questions.
   const pagesWithQuestions = useMemo(() => {
-    const set = new Set<number>();
+    // The front page first, so teachers can see which paper (series, year) they're picking from.
+    const set = new Set<number>(questions?.length ? [0] : []);
     for (const q of questions ?? []) for (const r of q.regions) set.add(r.page);
     return [...set].sort((a, b) => a - b);
   }, [questions]);
@@ -270,6 +271,7 @@ export function BrowsePane({ sources }: { sources: SourcePaper[] }) {
             const h = size.h * scale;
             return (
               <div key={`${paperId}-${i}`} id={`src-page-${i}`} className="mx-auto mb-4" style={{ width: w }}>
+                {i === 0 && <div className="mb-1 text-xs font-medium text-muted-foreground">Front page</div>}
                 <div className="relative shadow-sm ring-1 ring-black/5" style={{ width: w, height: h }}>
                   <PdfPageCanvas doc={doc} pageIndex={i} scale={scale} width={w} height={h} />
                   <PickOverlay page={i} scale={scale} questions={questions} />
