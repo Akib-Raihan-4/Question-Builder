@@ -95,7 +95,8 @@ export function getPdfDoc(paperId: string): Promise<PDFDocumentProxy> {
         lastProgress.set(paperId, f);
         progress.get(paperId)?.forEach((cb) => cb(f));
       });
-      return pdfjs.getDocument({ data, worker }).promise;
+      // wasmUrl: decoders for JPEG 2000 / JBIG2 images (scripts/copy-pdfjs-wasm.mjs); without it they're left blank.
+      return pdfjs.getDocument({ data, worker, wasmUrl: "/pdfjs/wasm/" }).promise;
     });
     p.catch(() => docs.delete(paperId)).finally(() => lastProgress.delete(paperId));
     docs.set(paperId, p);

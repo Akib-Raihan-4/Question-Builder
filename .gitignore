@@ -8,3 +8,6 @@ __pycache__/
 .venv/
 .pytest_cache/
 *.pyc
+
+# pdf.js decoders, copied from node_modules on dev/build
+apps/web/public/pdfjs/
